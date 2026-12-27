@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6e9">
+<meta name="description" content="Choose a record or tune a little radio to discover a little moment to enjoy.">
+<title>lightly. — The listening room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="./" aria-label="Lightly home">lightly<span class="dot">.</span><span class="sun-icon brand-star" aria-hidden="true"><i style="--r:0deg"></i><i style="--r:45deg"></i><i style="--r:90deg"></i><i style="--r:135deg"></i><i style="--r:180deg"></i><i style="--r:225deg"></i><i style="--r:270deg"></i><i style="--r:315deg"></i></span></a>
+  <nav aria-label="Your collection">
+    <button class="nav-button" id="saved-open"><span aria-hidden="true" class="heart">♡</span> <span>Saved moments</span><span id="saved-count" class="saved-count" hidden>0</span></button>
+    <button class="nav-button leave" id="contribute-open" aria-label="Leave a little something"><span aria-hidden="true">＋</span> Leave a little something</button>
+  </nav>
+</header>
+<main id="room" class="browsing">
+  <section class="intro">
+    <div class="world-switch" role="group" aria-label="Choose a world"><button type="button" class="world-option" id="world-records" aria-pressed="true">Listening room</button><button type="button" class="world-option" id="world-radio" aria-pressed="false">Little radio</button></div>
+    <h1>There's a little moment<br class="desktop-break"> waiting for you<span class="period">.</span></h1>
+
+  </section>
+  <div class="player-toolbar" id="player-toolbar" hidden><button class="return-button" id="change-record" type="button"><span aria-hidden="true">▥</span> All records</button><span id="playing-caption" class="playing-caption"></span></div>
+  <section class="experience" id="experience" aria-label="Record player" hidden>
+    <div class="player-area">
+      <div class="player-art" id="player-art">
+        <img class="player-image" src="assets/player-breakfast.png" alt="Vintage walnut record player next to a coffee and pastry on a softly lit wood table.">
+        <div class="vinyl-mask" aria-hidden="true"><div class="vinyl-spin"><div class="vinyl-grooves"></div><div class="vinyl-label" id="vinyl-label"><span class="vinyl-imprint">lightly.</span><span id="vinyl-mark">✳</span><span class="vinyl-ornament left" aria-hidden="true"></span><span class="vinyl-ornament right" aria-hidden="true"></span><span class="vinyl-title" id="vinyl-title">Sunny Side</span><span class="vinyl-side">SIDE A</span></div></div></div>
+        <div class="arm-cover" aria-hidden="true"></div><div class="tonearm" aria-hidden="true"></div>
+        <button class="record-hit" id="record-hit" aria-label="Drop the needle on the selected record" title="Drop the needle"></button>
+      </div>
+      <div class="player-controls">
+        <div class="now-playing"><span class="tiny-disc" aria-hidden="true"></span><span><strong id="playing-title">Sunny Side</strong><small id="playing-state">On the turntable</small></span></div>
+        <button id="drop-button" class="primary"><span class="play-icon" aria-hidden="true">▶</span><span id="drop-text">Drop the needle</span></button>
+      </div>
+    </div>
+    <div class="invitation-panel" id="invitation-panel" aria-live="polite">
+      <div class="invitation-paper" id="invitation-paper">
+        <div class="paper-top"><span id="paper-label">SIDE A</span><span class="sun-icon paper-star" aria-hidden="true"><i style="--r:0deg"></i><i style="--r:45deg"></i><i style="--r:90deg"></i><i style="--r:135deg"></i><i style="--r:180deg"></i><i style="--r:225deg"></i><i style="--r:270deg"></i><i style="--r:315deg"></i></span></div>
+        <div class="invitation-middle">
+          <div class="paper-cover cover-art" id="paper-cover" data-cover="0" aria-hidden="true"></div>
+          <p class="invitation-line" id="invitation-line">Something lovely<br>is on this record.</p>
+          <p class="invitation-sub" id="invitation-sub">Whenever you're ready.</p>
+        </div>
+        <div class="paper-bottom">
+          <span class="paper-brand">lightly.</span>
+          <button class="save-button" id="save-invitation" hidden><span aria-hidden="true">♡</span> <span id="save-label">Keep this moment</span></button>
+        </div>
+      </div>
+      <div class="below-paper" id="below-paper" hidden><button class="link-button" id="done-button">Off I go</button></div>
+    </div>
+  </section>
+  <section class="collection" id="collection" aria-label="The record collection">
+    <div class="collection-heading"><h2>What shall we put on?</h2></div>
+    <div class="records" id="records"></div>
+  </section>
+  <section class="radio-room" id="radio-room" aria-label="Little radio" hidden>
+    <div class="radio-console">
+      <div class="dial-guides"><button class="dial-guide station-guide" id="station-guide" type="button"><small>Left dial</small>Choose a station</button><button class="dial-guide moment-guide" id="moment-guide" type="button"><small>Right dial</small>Find a moment</button></div>
+      <div class="radio-art" id="radio-art">
+        <img class="radio-image" src="assets/radio-room.png" alt="Stacked white vintage radio with two speakers, two arched dials, and black wheeled stand in a warm listening room.">
+        <span class="radio-frequency-marker" id="radio-frequency-marker" aria-hidden="true"></span><span class="radio-frequency-marker prompt-marker" aria-hidden="true"></span>
+        <button class="radio-glass-tuner" id="radio-glass-tuner" type="button" aria-label="Tap the frequency scale to tune to a different station" title="Tune the radio"></button>
+        <div class="knob-clip" aria-hidden="true"><div class="knob-rotation" id="knob-rotation"></div></div>
+        <div id="radio-knob" class="radio-knob" role="slider" tabindex="0" aria-label="Left dial: choose a station" aria-valuemin="88" aria-valuemax="108" aria-valuenow="88.3" aria-valuetext="88.3, Window Seat" title="Choose a station"></div>
+        <div class="knob-clip prompt-dial" aria-hidden="true"><div class="knob-rotation"></div></div>
+        <button id="prompt-knob" class="radio-knob prompt-dial" type="button" aria-label="Right dial: find a random moment" title="Find a random moment"></button>
+        <button id="prompt-arc" class="radio-glass-tuner prompt-dial" type="button" aria-label="Find a new moment from this station" title="Find a new moment"></button>
+      </div>
+      <div class="radio-controls">
+        <div class="frequency-heading"><span class="frequency-readout" id="frequency-readout">88.3</span><small>FM</small><span class="station-name" id="station-name">Window Seat</span></div>
+        <div class="analog-tuner" aria-label="Station frequency scale">
+          <div class="analog-ruler" aria-hidden="true"><div class="analog-ticks" id="analog-ticks"></div><div class="analog-labels"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div></div>
+          <input type="range" id="radio-slider" min="88" max="108" step=".1" value="88.3" aria-label="Tune to a station">
+        </div>
+      </div>
+      <div class="photo-credit">Brionvega RR126 · room study from your references</div>
+    </div>
+    <div class="radio-invitation" aria-live="polite">
+      <div class="radio-note" id="radio-note">
+        <div class="radio-note-top"><span id="radio-note-station">ON THE AIR</span><span class="radio-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+        <div class="radio-note-main"><div class="radio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="radio-invitation-line">Wonder what's on the air?</p><p id="radio-invitation-sub">Turn the right dial whenever you’re ready.</p></div>
+        <div class="radio-note-bottom"><span class="paper-brand">lightly.</span><button class="save-button" id="radio-save" hidden><span aria-hidden="true">♡</span> <span id="radio-save-label">Keep this moment</span></button></div>
+      </div>
+    </div>
+  </section>
+  <footer><span>Come back whenever.</span></footer>
+</main>
+<dialog id="saved-dialog" class="modal"><div class="modal-head"><h2>Saved moments</h2><button class="close" data-close="saved-dialog" aria-label="Close">×</button></div><p class="modal-intro">Little things to come back to.</p><div id="saved-list"></div></dialog>
+<dialog id="contribute-dialog" class="modal">
+  <div class="modal-head"><h2>Leave a little something.</h2><button class="close" data-close="contribute-dialog" aria-label="Close">×</button></div>
+  <p class="modal-intro">What's a small thing you do simply because you enjoy it?</p>
+  <form id="contribute-form">
+    <label for="idea">Your little moment</label><textarea id="idea" maxlength="240" required placeholder="I like to listen to the rain with the window open…" rows="4"></textarea>
+    <label for="record-category">Where should it go?</label><select id="record-category"></select>
+    <p class="form-note">For this private prototype, your idea stays on this device and may appear on the record or radio station you choose.</p>
+    <button type="submit" class="primary">Add to the collection</button>
+  </form><p id="thanks" class="thanks" hidden>Your little moment is in the collection now. Thank you.</p>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
